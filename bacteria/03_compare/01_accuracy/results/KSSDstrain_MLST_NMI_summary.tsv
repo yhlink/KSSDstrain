@@ -1,0 +1,6 @@
+Species	MLST samples	KSSDstrain samples	Common samples	MLST type number	KSSDstrain type number	NMI
+acinetobacter_baumannii	1409	1409	1409	208	348	0.9116
+listeria_monocytogenes	4981	4981	4981	262	1042	0.7300
+streptococcus_pyogenes	4968	4968	4968	294	735	0.8053
+campylobacterd_jejuni	4956	4956	4956	737	1117	0.8309
+streptococcus_pneumoniae	4961	4961	4961	1195	1255	0.9028

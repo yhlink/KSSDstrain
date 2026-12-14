@@ -1,0 +1,6 @@
+Species	chewBBACA samples	KSSDstrain samples	Common samples	chewBBACA type number	KSSDstrain type number	NMI
+acinetobacter_baumannii	5000	5000	5000	1523	1057	0.8659
+listeria_monocytogenes	5000	5000	5000	2222	1049	0.8340
+streptococcus_pyogenes	5000	5000	5000	2538	738	0.8084
+campylobacterd_jejuni	5000	5000	5000	3971	1125	0.8619
+streptococcus_pneumoniae	5000	5000	5000	4270	1258	0.8647

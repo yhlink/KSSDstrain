@@ -29,7 +29,7 @@ def construct_backbone_tree(species, threshold):
     if not os.path.exists(species_dir):
         os.makedirs(species_dir)
 
-    kssdtree.sketch(shuf_file='../data/L3K10.shuf', genome_files=genome_files, output=output_sketch, set_opt=True)
+    kssdtree.sketch(shuf_file='../../data/L3K10.shuf', genome_files=genome_files, output=output_sketch, set_opt=True)
     print('Pre...')
     command = f'{kssd3_path} matrix -q {output_sketch} -d -o {output_filter_mtx} -p 32 -e 2 -g {output_filter_genome_list}'
     os.system(command)
@@ -154,7 +154,7 @@ if __name__ == '__main__':
     import argparse
 
     parser = argparse.ArgumentParser(description="Construct backbone tree")
-    parser.add_argument("--input_file", default="../data/sig.txt")
+    parser.add_argument("--input_file", default="../../data/sig.txt")
     parser.add_argument("--min_sample_size", type=int, default=30)
     parser.add_argument("--max_sample_size", type=int, default=2000)
     parser.add_argument("--distance_threshold", type=float, default=0.001)
@@ -182,7 +182,7 @@ if __name__ == '__main__':
 
     print(f'Total files: {len(filenames)}')
 
-    data = pd.read_csv('../data/hq_set.removed_samples.tsv', sep='\t')
+    data = pd.read_csv('../../data/hq_set.removed_samples.tsv', sep='\t')
     uh_sets = list(data.iloc[:, 0].astype(str) + '.fa')
     print(uh_sets[:10])
 
@@ -193,7 +193,7 @@ if __name__ == '__main__':
             os.remove(filenames[i])
             continue
 
-        shutil.copy(f'../data/sig/{filenames[i]}', './')
+        shutil.copy(f'../../data/sig/{filenames[i]}', './')
 
         print(f'{filenames[i]} tar...')
         decompress_asm_tar_xz(filenames[i])
