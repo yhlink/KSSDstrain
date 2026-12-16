@@ -5,15 +5,15 @@ This workflow downloads AllTheBacteria release 0.2 assemblies and constructs spe
 ## Directory layout
 
 ```text
-01_construct_backbone_tree                    # Current working directory
+01_construct_backbone_tree # Current working directory
 ├── scripts/
 │   ├── download_allthebacteria_data.py
 │   ├── construct_sig_backbone_tree.py
 │   ├── construct_mul_backbone_tree.py
 │   └── construct_dustbin_backbone_tree.py
-└── results/                     # Generated backbone-tree resources
+└── results/ # Generated species-level sketches and backbone trees
 
-../data/                         # All input data and downloaded assemblies
+../data/ # All input data and downloaded assemblies
 ├── sig.txt
 ├── mul.txt
 ├── dustbin.txt
@@ -44,12 +44,6 @@ The downloaded/prepared inputs are written to:
 ../data/mul/
 ../data/dustbin/
 ```
-
-Input groups:
-
-- `sig`: species represented by one assembly archive.
-- `mul`: species represented by multiple assembly archives; blank lines in `mul.txt` separate species groups.
-- `dustbin`: samples extracted from dustbin archives and assigned to species using `sample2species2file.tsv.gz`.
 
 ## 2. Construct backbone trees
 
