@@ -9,9 +9,9 @@
 | `sig.txt`                                         | Source assembly archives for species represented by one archive.                                            |
 | `mul.txt`                                         | Source assembly archives for species represented by multiple archives; blank lines separate species groups. |
 | `dustbin.txt`                                     | Dustbin source assembly archives.                                                                           |
-| `sample2species2file.tsv.gz`                      | Compressed sample-to-species-to-source-archive mapping; used to assign dustbin samples to species.          |
+| `sample2species2file`                      | Sample-to-species-to-source-archive mapping; used to assign dustbin samples to species.                     |
 | `hq_set.removed_samples.tsv`                      | Used for removing low quality samples.                                                                      |
-| `*_sample_info_country.txt`, `*_sample_info_city.txt` | Sample location, collection-date, and submission-institute metadata at country or city/province resolution. |
+| `*_sample_info_country.txt`, `*_sample_info_city.txt` | Sample location, collection-date, and submission-institute metadata at country or city/province level.      |
 | `country_lat_lon.txt`, `city_lat_lon.txt`         | Geographic lookup tables used for map display.                                                              |
 | `pathogen_isolates_cleaned.tsv`                   | Pathogen isolates metadata.                                                                                 |
 | `USA_code.txt`                                    | US state/territory name-to-code lookup table.                                                               |

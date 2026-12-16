@@ -5,11 +5,6 @@ from pathlib import Path
 import csv
 import json
 
-'''
-wget https://ftp.ncbi.nlm.nih.gov/pub/datasets/command-line/v2/linux-amd64/datasets
-chmod +x datasets
-'''
-
 kssd_path = '/home/yanghang/public_kssd/kssd'
 kssd3_path = '/home/yanghang/KSSD3/bin/kssd3'
 
@@ -98,8 +93,8 @@ def place_isolate(data_dir, results_dir):
             allthebacteria_species = gtdbr214_species.lower().replace(' ', '*').replace('_', '').replace('*', '_')
             print(gtdbr214_species, allthebacteria_species)
             if allthebacteria_species in species_list:
-                ref_sketch = f'../../../01_construct_backbone_tree/results/allthebacteria/{allthebacteria_species}/{allthebacteria_species}_filter_sketch'
-                ref_tree = f'../../../01_construct_backbone_tree/results/allthebacteria/{allthebacteria_species}/{allthebacteria_species}.newick'
+                ref_sketch = f'{data_dir}/allthebacteria/{allthebacteria_species}/{allthebacteria_species}_filter_sketch'
+                ref_tree = f'{data_dir}/allthebacteria/{allthebacteria_species}/{allthebacteria_species}.newick'
 
                 mat_file = f"{biosample}.mat"
                 cmd = f'{kssd3_path} matrix -q {ref_sketch} -r {qry_sketch} -m 0 -o {mat_file} -p 30'
@@ -191,8 +186,6 @@ def place_isolate(data_dir, results_dir):
 
 
 if __name__ == '__main__':
-    data_dir = '.../../../data'
-    results_dir = '../results'
+    data_dir = '../../data'
+    results_dir = 'results'
     place_isolate(data_dir, results_dir)
-    # ./datasets download genome accession GCA_000026705.1 --filename GCA_000026705.1.zip
-

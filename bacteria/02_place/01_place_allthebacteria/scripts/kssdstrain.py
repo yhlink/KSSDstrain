@@ -110,7 +110,7 @@ def place(species_dir, genomes_dir, jplace_txt, threads):
     jplace_file = f"{species}.jplace"
     apples_log = f"{species}.log"
 
-    cmd = f'{kssd_path} dist -L ../../../data/L3K10.shuf -p {threads} -o {qry_sketch} {genomes_dir}'
+    cmd = f'{kssd_path} dist -L ../../data/L3K10.shuf -p {threads} -o {qry_sketch} {genomes_dir}'
     os.system(cmd)
 
     cmd = f'{kssd3_path} matrix -q {ref_sketch} -r {qry_sketch} -m 0 -o {mat_file} -p {threads}'
@@ -158,9 +158,6 @@ def place(species_dir, genomes_dir, jplace_txt, threads):
 
 
 if __name__ == "__main__":
-    '''
-    python kssdstrain.py --species_dir ../../../01_construct_backbone_tree/results/allthebacteria/acinetobacter_baumannii --genomes_dir acinetobacter_baumannii_qrys --jplace_txt acinetobacter_baumannii_placement_id.txt --threads 30
-    '''
     import argparse
 
     parser = argparse.ArgumentParser(description="")

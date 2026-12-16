@@ -6,13 +6,6 @@ import lzma
 import random
 
 
-def decompress_asm_tar_xz(file_path):
-    current_directory = os.getcwd()
-    with lzma.open(file_path, 'rb') as f_in:
-        with tarfile.open(fileobj=f_in, mode='r') as tar:
-            tar.extractall(path=current_directory)
-
-
 def extract_samples(source_folder_path, target_folder_path, samples):
     for sample in samples:
         source_file_path = os.path.join(source_folder_path, sample)
@@ -40,7 +33,7 @@ def construct_backbone_tree(species, threshold):
     if not os.path.exists(species_dir):
         os.makedirs(species_dir)
 
-    kssdtree.sketch(shuf_file='../../data/L3K10.shuf', genome_files=genome_files, output=output_sketch, set_opt=True)
+    kssdtree.sketch(shuf_file='../data/L3K10.shuf', genome_files=genome_files, output=output_sketch, set_opt=True)
     print('Pre...')
     command = f'{kssd3_path} matrix -q {output_sketch} -d -o {output_filter_mtx} -p 32 -e 2 -g {output_filter_genome_list}'
     os.system(command)
@@ -66,7 +59,7 @@ def construct_backbone_tree(species, threshold):
     command = f'{kssd3_path} matrix -q {output_sketch} -d -o {output_filter_mtx} -c {threshold} -p 32 -e 2 -g {output_filter_genome_list}'
     os.system(command)
     # Filter infinite distance(distance=2) between genomes
-    command = f'python deal_infinite_2.py -m {output_filter_mtx} -l {output_filter_genome_list}'
+    command = f'python scripts/deal_infinite_2.py -m {output_filter_mtx} -l {output_filter_genome_list}'
     os.system(command)
 
     if os.path.exists(output_filter_genome_list):
@@ -125,12 +118,12 @@ def construct_backbone_tree(species, threshold):
             command = f'{kssd3_path} set -P {output_filter_sketch} > {parent_dir}/{species}/{species}.list'
             os.system(command)
 
-            with open('../results/species.txt', 'a') as f:
+            with open('results/species.txt', 'a') as f:
                 f.write(f'{species}\t{genome_count}\n')
         else:
             shutil.rmtree(f'{parent_dir}/{species}')
             print(f'{species}: {genome_count} distance filtered samples (minimum required: {min_sample_size})\n')
-            with open('../results/error_log.txt', 'a') as f:
+            with open('results/error_log.txt', 'a') as f:
                 f.write(f'{species}: {genome_count} distance filtered samples (minimum required: {min_sample_size})\n')
     else:
         shutil.rmtree(f'{parent_dir}/{species}')
@@ -165,7 +158,7 @@ if __name__ == '__main__':
     import argparse
 
     parser = argparse.ArgumentParser(description="Construct backbone tree")
-    parser.add_argument("--input_file", default="../../data/dustbin")
+    parser.add_argument("--input_file", default="../data/dustbin")
     parser.add_argument("--min_sample_size", type=int, default=30)
     parser.add_argument("--max_sample_size", type=int, default=2000)
     parser.add_argument("--distance_threshold", type=float, default=0.001)
@@ -179,13 +172,13 @@ if __name__ == '__main__':
 
     kssd3_path = '/home/yanghang/KSSD3/bin/kssd3'
 
-    os.makedirs('../results', exist_ok=True)
+    os.makedirs('results', exist_ok=True)
 
-    parent_dir = f'../results/allthebacteria'
+    parent_dir = f'results/allthebacteria'
     if not os.path.exists(parent_dir):
         os.makedirs(parent_dir)
 
-    data = pd.read_csv('../../data/sample2species2file.tsv', sep='\t')
+    data = pd.read_csv('../data/sample2species2file.tsv', sep='\t')
     col_sample = data.iloc[:, 0]
     col_species = data.iloc[:, 1]
     col_file = data.iloc[:, 2]
@@ -202,7 +195,7 @@ if __name__ == '__main__':
 
     print(len(species_samples))
 
-    data = pd.read_csv('../../data/hq_set.removed_samples.tsv', sep='\t')
+    data = pd.read_csv('../data/hq_set.removed_samples.tsv', sep='\t')
     uh_sets = list(data.iloc[:, 0].astype(str) + '.fa')
     print(uh_sets[:10])
 
@@ -214,7 +207,7 @@ if __name__ == '__main__':
         if len(qc_samples) >= min_sample_size:
             filtered_species_samples[species] = qc_samples
         else:
-            with open('../results/error_log.txt', 'a') as f:
+            with open('results/error_log.txt', 'a') as f:
                 f.write(f'{species}: {len(qc_samples)} QC samples (minimum required: {min_sample_size})\n')
 
     source_folder_path = input_file
@@ -233,4 +226,3 @@ if __name__ == '__main__':
 
         print(f'Construct {species} backbone tree...')
         construct_backbone_tree(species, threshold)
-

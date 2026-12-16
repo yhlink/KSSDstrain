@@ -2,7 +2,7 @@ import os
 import csv
 
 city_lat_lon = {}
-with open('../../../data/allthebacteria_city_lat_lon.txt', 'r') as f:
+with open('../data/city_lat_lon.txt', 'r') as f:
     lines = f.readlines()
     for line in lines[1:]:
         parts = line.strip().split('\t')
@@ -14,7 +14,7 @@ with open('../../../data/allthebacteria_city_lat_lon.txt', 'r') as f:
         city_lat_lon[country_city] = {'lat': lat, 'lon': lon}
 
 sample_info = {}
-with open('../../../data/allthebacteria_sample_info_city.txt', 'r') as f:
+with open('../data/allthebacteria_sample_info_city.txt', 'r') as f:
     lines = f.readlines()
     for line in lines[1:]:
         parts = line.strip().split('\t')
@@ -28,13 +28,13 @@ with open('../../../data/allthebacteria_sample_info_city.txt', 'r') as f:
             sample_info[sample] = {'city': city, 'lat': lat, 'lon': lon, 'collection_date': collection_date,
                                    'submission_date': '-', 'submission_institute': submission_institute}
 
-species_dir = os.listdir('../results')
+species_dir = os.listdir('results')
 city_marker_data = []
 for species in species_dir:
-    if os.path.isdir(f'../results/{species}') and os.path.exists(f'../results/{species}/KSSDstrain_{species}_placement_id.txt'):
+    if os.path.isdir(f'results/{species}') and os.path.exists(f'results/{species}/KSSDstrain_{species}_placement_id.txt'):
         print(species)
         placement_error_list = []
-        with open(f'../results/{species}/{species}.log', 'r') as f:
+        with open(f'results/{species}/{species}.log', 'r') as f:
             lines = f.readlines()
             if len(lines) > 1:
                 for line in lines[:-1]:
@@ -45,7 +45,7 @@ for species in species_dir:
                     placement_error_list.append(error_sample)
         if len(placement_error_list) == 1 and 'WARNING:root:' in placement_error_list[0]:
             placement_error_list = []
-        with open(f'../results/{species}/KSSDstrain_{species}_placement_id.txt', 'r') as f:
+        with open(f'results/{species}/KSSDstrain_{species}_placement_id.txt', 'r') as f:
             lines = f.readlines()
             if len(lines) > 0:
                 for line in lines:
@@ -84,7 +84,7 @@ header = [
     "contact_email", "source"
 ]
 
-with open("../results/city_marker_data.csv", "w", newline="", encoding="utf-8") as f:
+with open("results/city_marker_data.csv", "w", newline="", encoding="utf-8") as f:
     writer = csv.writer(f)
     writer.writerow(header)
     writer.writerows(city_marker_data)

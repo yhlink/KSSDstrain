@@ -27,7 +27,7 @@ def build_sample_dict_from_txt(file_path):
 
 
 def remove_no_info_sample(data_dir, source_dir):
-    sample_info_dicts = build_sample_dict_from_txt(f'{data_dir}/sample_info_country.txt')
+    sample_info_dicts = build_sample_dict_from_txt(f'{data_dir}/allthebacteria_sample_info_country.txt')
     sample_files = os.listdir(source_dir)
     total = 0
     for sample_file in sample_files:
@@ -120,7 +120,7 @@ def place_mul(data_dir, mul_path, results_dir):
                 jplace_txt = f"KSSDstrain_{species}_placement_id.txt"
 
                 os.system(
-                    f'python kssdstrain.py --species_dir {data_dir}/allthebacteria/{species} --genomes_dir {qrys_dst_dir_path} --jplace_txt {jplace_txt} --threads 30')
+                    f'python scripts/kssdstrain.py --species_dir {data_dir}/allthebacteria/{species} --genomes_dir {qrys_dst_dir_path} --jplace_txt {jplace_txt} --threads 30')
 
                 species_results_dir = f'{results_dir}/{species}'
                 os.makedirs(species_results_dir, exist_ok=True)
@@ -134,8 +134,8 @@ def place_mul(data_dir, mul_path, results_dir):
 
 
 if __name__ == '__main__':
-    data_dir = '../../../data'
-    mul_path = '../../../data/mul'
-    results_dir = '../results'
+    data_dir = '../../data'
+    mul_path = '../../data/mul'
+    results_dir = 'results'
     place_mul(data_dir, mul_path, results_dir)
 
