@@ -2,7 +2,7 @@
 
 ## Client and Command-Line Submission to the KSSDstrain Database
 
-`kssdstrain` is a Python package for submitting strain data to the KSSDstrain database. After installation, it supports both an interactive UI client and direct command-line submission.
+`kssdstrain` is a Python package for submitting strain data to the KSSDstrain database. After installation, it supports both an interactive UI client and command-line submission.
 
 ## Installation
 
@@ -59,7 +59,7 @@ kssdstrain
 
 ### Command-line submission
 
-You can also submit a strain record directly from the command line:
+You can also submit strains from the command line:
 
 ```bash
 kssdstrain-cli \
