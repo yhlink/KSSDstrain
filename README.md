@@ -55,7 +55,7 @@ After installation, run the following command in a terminal to launch the KSSDst
 ```bash
 kssdstrain
 ```
-![img](bacteria/images/img.png)
+![client](bacteria/images/client.png)
 
 ### Command-line submission
 
