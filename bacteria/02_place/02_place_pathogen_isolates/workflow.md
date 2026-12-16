@@ -52,5 +52,3 @@ Placement records are appended to:
 ```text
 results/KSSDstrain_<species>_placement_id.txt
 ```
-
-Each row contains the BioSample identifier, selected species, MarkerDB species, placement edge ID, likelihood, likelihood-weight ratio, distal length, and pendant length.
